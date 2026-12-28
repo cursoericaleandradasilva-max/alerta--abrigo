@@ -3,7 +3,7 @@
 **Projeto:** AlertaAbrigo - Plataforma de Gestao de Crises e Abrigos de Emergencia  
 **Autora:** Erica Leandra Da Silva  
 **Pasta:** `c:\Users\julio\Desktop\dio\alerta-abrigo`  
-**Repositorio GitHub:** `https://github.com/cursoericaleandradasilva-max/alerta-abrigo.git`  
+**Repositorio GitHub:** `https://github.com/cursoericaleandradasilva-max/alerta--abrigo.git`  
 **Padrao adotado:** Clean Architecture (Hexagonal) + SOLID + Squad Multiagentes (`erica-java-agent`)
 
 ---
@@ -40,6 +40,6 @@
 
 ### 28/12/2026 - Publicacao no GitHub (Branch `main`)
 
-- **Solicitacao / Motivo:** versionar o projeto `alerta-abrigo` e publica-lo no repositorio remoto `https://github.com/cursoericaleandradasilva-max/alerta-abrigo.git`.
+- **Solicitacao / Motivo:** versionar o projeto `alerta-abrigo` e publica-lo no repositorio remoto `https://github.com/cursoericaleandradasilva-max/alerta--abrigo.git`.
 - **O que foi feito:** inicializacao do Git local, commit inicial com backend, testes, interface web e documentacao, e `git push -u origin main`.
 - **Melhorias e evolucao:** codigo versionado, rastreavel e pronto para portifolio e deploy em nuvem.
