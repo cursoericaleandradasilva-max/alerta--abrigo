@@ -53,3 +53,11 @@
   - `railway.toml`: configuracao de deploy com healthcheck em `/actuator/health` e politica de reinicio `ON_FAILURE`.
   - `README.md`: instrucoes de execucao local (H2), via Docker Compose (PostgreSQL 16) e em nuvem (Railway).
 - **Melhorias e evolucao:** paridade entre desenvolvimento e producao, isolamento de ambiente via containers, persistencia robusta com PostgreSQL 16 e deploy automatizado pronto para nuvem.
+
+### 28/12/2026 - Correcao Ortografica e Acentuacao na Interface Web (Versao 1.2.1)
+
+- **Solicitacao / Motivo:** revisao linguistica solicitada para corrigir palavras sem acentuacao e melhorar a legibilidade dos rotulos exibidos na pagina web (`index.html` e `app.js`).
+- **O que foi alterado:**
+  - `src/main/resources/static/index.html`: revisao e acentuacao de todos os titulos, labels, placeholders, opcoes de filtro, botoes e rodape (`Gestão`, `Emergência`, `Crítica`, `Disponíveis`, `Região`, `Descrição`, `Ações`, `Endereço`, `Ocupação`, `Ação`, `Incêndio`, `Emergência Sanitária`).
+  - `src/main/resources/static/js/app.js`: adicionados mapas de exibicao amigavel (`LABELS_TIPO`, `LABELS_GRAVIDADE`, `LABELS_STATUS`) para exibir `Em Atendimento`, `Crítica`, `Incêndio`, `Emergência Sanitária` etc. com acentuacao correta, mantendo os valores originais da API intactos; acentuacao aplicada em mensagens de modal e toast (`Equipe Responsável`, `Resolução`, `Situação normalizada`, `Concluído`, `operação`, `comunicação`).
+- **Melhorias e evolucao:** interface web mais clara, natural e profissional em portugues do Brasil, preservando total compatibilidade com os contratos REST e o filtro em tempo real.

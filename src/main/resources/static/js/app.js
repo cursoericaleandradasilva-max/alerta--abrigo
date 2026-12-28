@@ -2,6 +2,28 @@ let listaAlertas = [];
 let listaAbrigos = [];
 let callbackConfirmarModal = null;
 
+const LABELS_TIPO = {
+    ENCHENTE: "Enchente",
+    DESLIZAMENTO: "Deslizamento",
+    INCENDIO: "Incêndio",
+    VENDAVAL: "Vendaval",
+    CALOR_EXTREMO: "Calor Extremo",
+    EMERGENCIA_SANITARIA: "Emergência Sanitária"
+};
+
+const LABELS_GRAVIDADE = {
+    CRITICA: "Crítica",
+    ALTA: "Alta",
+    MODERADA: "Moderada",
+    BAIXA: "Baixa"
+};
+
+const LABELS_STATUS = {
+    Ativo: "Ativo",
+    EmAtendimento: "Em Atendimento",
+    Encerrado: "Encerrado"
+};
+
 document.addEventListener("DOMContentLoaded", () => {
     carregarTudo();
 
@@ -33,7 +55,7 @@ async function carregarTudo() {
 async function carregarAlertas() {
     try {
         const resp = await fetch("/api/v1/alertas");
-        if (!resp.ok) throw new Error("Falha ao buscar alertas");
+        if (!resp.ok) throw new Error("Falha ao buscar alertas.");
         listaAlertas = await resp.json();
         atualizarKPIs();
         renderizarAlertas();
@@ -46,7 +68,7 @@ async function carregarAlertas() {
 async function carregarAbrigos() {
     try {
         const resp = await fetch("/api/v1/abrigos");
-        if (!resp.ok) throw new Error("Falha ao buscar abrigos");
+        if (!resp.ok) throw new Error("Falha ao buscar abrigos.");
         listaAbrigos = await resp.json();
         atualizarKPIs();
         renderizarAbrigos();
@@ -73,8 +95,10 @@ function renderizarAlertas() {
     const status = document.getElementById("filtroAlertaStatus").value;
 
     const filtrados = listaAlertas.filter(item => {
+        const tipoExibido = (LABELS_TIPO[item.tipo] || item.tipo).toLowerCase();
         const bateTexto = texto === "" ||
             item.tipo.toLowerCase().includes(texto) ||
+            tipoExibido.includes(texto) ||
             item.regiao.toLowerCase().includes(texto) ||
             item.descricao.toLowerCase().includes(texto);
         const bateStatus = status === "TODOS" || item.status === status;
@@ -90,13 +114,13 @@ function renderizarAlertas() {
     tbody.innerHTML = filtrados.map(item => `
         <tr>
             <td>
-                <strong>${escapeHtml(item.tipo)}</strong>
+                <strong>${escapeHtml(LABELS_TIPO[item.tipo] || item.tipo)}</strong>
                 <div class="sub-text">${escapeHtml(item.descricao)}</div>
             </td>
-            <td><span class="badge badge-${escapeHtml(item.gravidade)}">${escapeHtml(item.gravidade)}</span></td>
+            <td><span class="badge badge-${escapeHtml(item.gravidade)}">${escapeHtml(LABELS_GRAVIDADE[item.gravidade] || item.gravidade)}</span></td>
             <td>${escapeHtml(item.regiao)}</td>
             <td>
-                <span class="badge badge-${escapeHtml(item.status)}">${escapeHtml(item.status)}</span>
+                <span class="badge badge-${escapeHtml(item.status)}">${escapeHtml(LABELS_STATUS[item.status] || item.status)}</span>
                 <div class="sub-text">${escapeHtml(item.detalheStatus)}</div>
             </td>
             <td class="text-right">
@@ -116,7 +140,7 @@ function botoesAlerta(id, status) {
     if (status === "EmAtendimento") {
         return `<button class="btn btn-sm btn-primary" onclick="abrirModalStatusAlerta('${escapeHtml(id)}', 'ENCERRADO')">Encerrar</button>`;
     }
-    return '<span class="sub-text">Concluido</span>';
+    return '<span class="sub-text">Concluído</span>';
 }
 
 function renderizarAbrigos() {
@@ -223,12 +247,12 @@ function abrirModalStatusAlerta(id, novoStatus) {
     const input = document.getElementById("modalInputTexto");
     if (novoStatus === "EM_ATENDIMENTO") {
         document.getElementById("modalTitulo").textContent = "Iniciar Atendimento";
-        document.getElementById("modalLabelTexto").textContent = "Equipe Responsavel:";
+        document.getElementById("modalLabelTexto").textContent = "Equipe Responsável:";
         input.value = "Defesa Civil Municipal";
     } else {
         document.getElementById("modalTitulo").textContent = "Encerrar Alerta";
-        document.getElementById("modalLabelTexto").textContent = "Resolucao / Motivo:";
-        input.value = "Situacao normalizada na regiao.";
+        document.getElementById("modalLabelTexto").textContent = "Resolução / Motivo:";
+        input.value = "Situação normalizada na região.";
     }
 
     callbackConfirmarModal = async () => {
@@ -290,9 +314,9 @@ function fecharModal() {
 async function lerErro(resp) {
     try {
         const body = await resp.json();
-        return body.detail || body.title || "Erro na operacao.";
+        return body.detail || body.title || "Erro na operação.";
     } catch {
-        return "Erro na comunicacao com a API.";
+        return "Erro na comunicação com a API.";
     }
 }
 
