@@ -1,0 +1,28 @@
+# Compiled class file
+*.class
+
+# Log file
+*.log
+
+# Package Files
+*.jar
+*.war
+*.ear
+*.zip
+
+# Maven
+target/
+
+# IntelliJ IDEA (barra inicial garante que adapter/out do codigo-fonte nao seja ignorado)
+.idea/
+*.iws
+*.iml
+*.ipr
+/out/
+
+# Database local
+data/
+
+# OS
+.DS_Store
+Thumbs.db
