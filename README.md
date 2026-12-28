@@ -31,6 +31,25 @@ Projeto de utilidade publica desenvolvido em **Java 21** e **Spring Boot 3**, se
 | `PATCH` | `/api/v1/abrigos/{id}/ocupacoes` | Ocupa vagas no abrigo |
 | `PATCH` | `/api/v1/abrigos/{id}/liberacoes` | Libera vagas no abrigo |
 
+## Como Executar
+
+### 1. Localmente (Java 21 + H2 persistente)
+1. Clone o repositorio: `git clone https://github.com/cursoericaleandradasilva-max/alerta--abrigo.git`
+2. Abra a pasta no IntelliJ IDEA e execute `AlertaAbrigoApplication.java` (ou rode `mvn spring-boot:run`).
+3. Acesse:
+   - Interface web: `http://localhost:8082/`
+   - Swagger UI: `http://localhost:8082/swagger-ui.html`
+   - Console H2: `http://localhost:8082/h2-console`
+
+### 2. Com Docker Compose (Aplicacao + PostgreSQL 16)
+```bash
+docker compose up --build
+```
+O servico sobe a aplicacao na porta `8082` conectada automaticamente ao **PostgreSQL 16** com `H2_CONSOLE_ENABLED=false`.
+
+### 3. Deploy em Nuvem (Railway)
+O projeto inclui `Dockerfile` multi-estagio e `railway.toml` configurado com healthcheck em `/actuator/health`. Em producao, basta vincular um servico PostgreSQL e definir as variaveis `DB_URL`, `DB_DRIVER`, `DB_USER`, `DB_PASSWORD`, `DB_DIALECT` e `H2_CONSOLE_ENABLED=false`.
+
 ## Historico e Relatorio
 
 Todas as alteracoes, motivos e melhorias sao mantidos em `RELATORIO_PROJETO.md`.

@@ -43,3 +43,13 @@
 - **Solicitacao / Motivo:** versionar o projeto `alerta-abrigo` e publica-lo no repositorio remoto `https://github.com/cursoericaleandradasilva-max/alerta--abrigo.git`.
 - **O que foi feito:** inicializacao do Git local, commit inicial com backend, testes, interface web e documentacao, e `git push -u origin main`.
 - **Melhorias e evolucao:** codigo versionado, rastreavel e pronto para portifolio e deploy em nuvem.
+
+### 28/12/2026 - Containerizacao Docker, PostgreSQL 16 e Configuracao de Deploy (Versao 1.2.0)
+
+- **Solicitacao / Motivo:** preparar o projeto para execucao reproduzivel em qualquer ambiente e deploy em nuvem com banco de dados de producao.
+- **O que foi adicionado / atualizado:**
+  - `Dockerfile`: build multi-estagio (Maven + Java 21 JDK na compilacao, JRE 21 Alpine enxuta na execucao) expondo a porta `8082`.
+  - `docker-compose.yml`: orquestracao da aplicacao junto ao **PostgreSQL 16** com `healthcheck`, volume persistente e desabilitacao automatica do console H2 (`H2_CONSOLE_ENABLED=false`).
+  - `railway.toml`: configuracao de deploy com healthcheck em `/actuator/health` e politica de reinicio `ON_FAILURE`.
+  - `README.md`: instrucoes de execucao local (H2), via Docker Compose (PostgreSQL 16) e em nuvem (Railway).
+- **Melhorias e evolucao:** paridade entre desenvolvimento e producao, isolamento de ambiente via containers, persistencia robusta com PostgreSQL 16 e deploy automatizado pronto para nuvem.
